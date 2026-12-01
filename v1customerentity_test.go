@@ -31,6 +31,7 @@ func TestV1CustomerEntityGetWithOptionalParams(t *testing.T) {
 		"x",
 		stigg.V1CustomerEntityGetParams{
 			ID:             "id",
+			ResourceID:     stigg.String("resourceId"),
 			XAccountID:     stigg.String("X-ACCOUNT-ID"),
 			XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
 		},
@@ -66,6 +67,7 @@ func TestV1CustomerEntityListWithOptionalParams(t *testing.T) {
 			EntityTypeID:    stigg.String("entityTypeId"),
 			IncludeArchived: stigg.V1CustomerEntityListParamsIncludeArchivedTrue,
 			Limit:           stigg.Int(1),
+			ResourceID:      stigg.String("resourceId"),
 			XAccountID:      stigg.String("X-ACCOUNT-ID"),
 			XEnvironmentID:  stigg.String("X-ENVIRONMENT-ID"),
 		},
@@ -97,6 +99,7 @@ func TestV1CustomerEntityArchiveWithOptionalParams(t *testing.T) {
 		"id",
 		stigg.V1CustomerEntityArchiveParams{
 			IDs:            []string{"user-7f3a0c1d", "user-c4d1b2e9"},
+			ResourceID:     stigg.String("resourceId"),
 			XAccountID:     stigg.String("X-ACCOUNT-ID"),
 			XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
 		},
@@ -143,6 +146,7 @@ func TestV1CustomerEntityUpsertWithOptionalParams(t *testing.T) {
 					"email": "john@acme.com",
 				},
 			}},
+			ResourceID:     stigg.String("resourceId"),
 			XAccountID:     stigg.String("X-ACCOUNT-ID"),
 			XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
 		},

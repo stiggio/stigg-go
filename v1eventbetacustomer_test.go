@@ -39,6 +39,7 @@ func TestV1EventBetaCustomerGetGovernanceWithOptionalParams(t *testing.T) {
 			Limit:          stigg.Int(1),
 			MinUtilization: stigg.Float(0),
 			Order:          stigg.V1EventBetaCustomerGetGovernanceParamsOrderAsc,
+			ResourceID:     stigg.String("resourceId"),
 			Scope:          stigg.V1EventBetaCustomerGetGovernanceParamsScopeAll,
 			SortBy:         stigg.V1EventBetaCustomerGetGovernanceParamsSortByUtilization,
 			XAccountID:     stigg.String("X-ACCOUNT-ID"),

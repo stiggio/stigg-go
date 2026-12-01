@@ -239,7 +239,10 @@ type V1BetaCustomerAssignmentListParams struct {
 	// `currencyId`.
 	FeatureID param.Opt[string] `query:"featureId,omitzero" json:"-"`
 	// Maximum number of items to return
-	Limit          param.Opt[int64]  `query:"limit,omitzero" json:"-"`
+	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj
@@ -256,9 +259,12 @@ func (r V1BetaCustomerAssignmentListParams) URLQuery() (v url.Values, err error)
 
 type V1BetaCustomerAssignmentUpsertParams struct {
 	// Assignments to upsert (1–100 per request)
-	Assignments    []V1BetaCustomerAssignmentUpsertParamsAssignment `json:"assignments,omitzero" api:"required"`
-	XAccountID     param.Opt[string]                                `header:"X-ACCOUNT-ID,omitzero" json:"-"`
-	XEnvironmentID param.Opt[string]                                `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
+	Assignments []V1BetaCustomerAssignmentUpsertParamsAssignment `json:"assignments,omitzero" api:"required"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
+	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
+	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj
 }
 
@@ -268,6 +274,15 @@ func (r V1BetaCustomerAssignmentUpsertParams) MarshalJSON() (data []byte, err er
 }
 func (r *V1BetaCustomerAssignmentUpsertParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
+}
+
+// URLQuery serializes [V1BetaCustomerAssignmentUpsertParams]'s query parameters as
+// `url.Values`.
+func (r V1BetaCustomerAssignmentUpsertParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
 }
 
 // A single assignment to create or update. Identify the capability with exactly

@@ -169,8 +169,11 @@ type V1BetaCustomerGovernanceListParams struct {
 	// Only nodes with utilization ≥ this value (e.g. 0.8 for ≥80%, 1 for at/over
 	// limit).
 	MinUtilization param.Opt[float64] `query:"minUtilization,omitzero" json:"-"`
-	XAccountID     param.Opt[string]  `header:"X-ACCOUNT-ID,omitzero" json:"-"`
-	XEnvironmentID param.Opt[string]  `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
+	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
+	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	// Currency ids to include, comma-separated (e.g. `?currencyIds=credits`), up
 	// to 100. Omit both featureIds and currencyIds for tree mode.
 	CurrencyIDs []string `query:"currencyIds,omitzero" json:"-"`

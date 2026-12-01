@@ -59,7 +59,7 @@ func (r *V1CustomerEntityService) Get(ctx context.Context, entityID string, para
 		return nil, err
 	}
 	path := fmt.Sprintf("api/v1/customers/%s/entities/%s", params.ID, entityID)
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, nil, &res, opts...)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodGet, path, params, &res, opts...)
 	return res, err
 }
 
@@ -318,10 +318,22 @@ func (r *V1CustomerEntityUpsertResponseData) UnmarshalJSON(data []byte) error {
 }
 
 type V1CustomerEntityGetParams struct {
-	ID             string            `path:"id" api:"required" json:"-"`
+	ID string `path:"id" api:"required" json:"-"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj
+}
+
+// URLQuery serializes [V1CustomerEntityGetParams]'s query parameters as
+// `url.Values`.
+func (r V1CustomerEntityGetParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
 }
 
 type V1CustomerEntityListParams struct {
@@ -332,7 +344,10 @@ type V1CustomerEntityListParams struct {
 	// Filter results to entities of a specific entity type, by the type's ID
 	EntityTypeID param.Opt[string] `query:"entityTypeId,omitzero" json:"-"`
 	// Maximum number of items to return
-	Limit          param.Opt[int64]  `query:"limit,omitzero" json:"-"`
+	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	// Whether to include archived entities. One of: true, false
@@ -361,7 +376,10 @@ const (
 
 type V1CustomerEntityArchiveParams struct {
 	// Entity identifiers to act on
-	IDs            []string          `json:"ids,omitzero" api:"required"`
+	IDs []string `json:"ids,omitzero" api:"required"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj
@@ -375,11 +393,23 @@ func (r *V1CustomerEntityArchiveParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
+// URLQuery serializes [V1CustomerEntityArchiveParams]'s query parameters as
+// `url.Values`.
+func (r V1CustomerEntityArchiveParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
+}
+
 type V1CustomerEntityUpsertParams struct {
 	// List of entities to create or update (1-100 entries)
-	Entities       []V1CustomerEntityUpsertParamsEntity `json:"entities,omitzero" api:"required"`
-	XAccountID     param.Opt[string]                    `header:"X-ACCOUNT-ID,omitzero" json:"-"`
-	XEnvironmentID param.Opt[string]                    `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
+	Entities []V1CustomerEntityUpsertParamsEntity `json:"entities,omitzero" api:"required"`
+	// The customer's resource (subscription) whose own governance tree to use. Omit to
+	// use the customer's tree.
+	ResourceID     param.Opt[string] `query:"resourceId,omitzero" json:"-"`
+	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
+	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj
 }
 
@@ -389,6 +419,15 @@ func (r V1CustomerEntityUpsertParams) MarshalJSON() (data []byte, err error) {
 }
 func (r *V1CustomerEntityUpsertParams) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
+}
+
+// URLQuery serializes [V1CustomerEntityUpsertParams]'s query parameters as
+// `url.Values`.
+func (r V1CustomerEntityUpsertParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
 }
 
 // A single entity to create or update.
