@@ -28,19 +28,20 @@ func TestV1CreditConsumptionConsumeWithOptionalParams(t *testing.T) {
 		option.WithAPIKey("My API Key"),
 	)
 	_, err := client.V1.Credits.Consumption.Consume(context.TODO(), stigg.V1CreditConsumptionConsumeParams{
-		Amount:         1,
-		CurrencyID:     "currencyId",
-		CustomerID:     "customerId",
-		IdempotencyKey: "x",
-		CreatedAt:      stigg.Time(time.Now()),
+		Amount:     1,
+		CurrencyID: "currencyId",
+		CustomerID: "customerId",
+		CreatedAt:  stigg.Time(time.Now()),
 		Dimensions: map[string]stigg.V1CreditConsumptionConsumeParamsDimensionUnion{
 			"foo": {
 				OfString: stigg.String("string"),
 			},
 		},
-		ResourceID:     stigg.String("resourceId"),
-		XAccountID:     stigg.String("X-ACCOUNT-ID"),
-		XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
+		BodyIdempotencyKey:   stigg.String("x"),
+		ResourceID:           stigg.String("resourceId"),
+		HeaderIdempotencyKey: stigg.String("Idempotency-Key"),
+		XAccountID:           stigg.String("X-ACCOUNT-ID"),
+		XEnvironmentID:       stigg.String("X-ENVIRONMENT-ID"),
 	})
 	if err != nil {
 		var apierr *stigg.Error
