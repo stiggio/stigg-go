@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-beta.61](https://github.com/stiggio/stigg-go/compare/v0.1.0-beta.60...v0.1.0-beta.61) (2026-12-03)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([2f85e01](https://github.com/stiggio/stigg-go/commit/2f85e01b93d096b355f04982c6fb1a9eccc5adb1))
+* sync OpenAPI spec from stigg-api ([b3bd899](https://github.com/stiggio/stigg-go/commit/b3bd89969cf1424f980b0457a0700ab164416e33))
+
 ## [0.1.0-beta.60](https://github.com/stiggio/stigg-go/compare/v0.1.0-beta.59...v0.1.0-beta.60) (2026-11-25)
 
 
