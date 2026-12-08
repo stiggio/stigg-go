@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.0-beta.62](https://github.com/stiggio/stigg-go/compare/v0.1.0-beta.61...v0.1.0-beta.62) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([66a2f66](https://github.com/stiggio/stigg-go/commit/66a2f6680e878b4a797e82e879b23fc278dc7101))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([39888d6](https://github.com/stiggio/stigg-go/commit/39888d62804036256c676e5a46f520ebd7ca6618))
+* sync OpenAPI spec from stigg-api ([1afeeb4](https://github.com/stiggio/stigg-go/commit/1afeeb488e2e10aa91bbda338c28d86c7175cdaf))
+
 ## [0.1.0-beta.61](https://github.com/stiggio/stigg-go/compare/v0.1.0-beta.60...v0.1.0-beta.61) (2026-12-03)
 
 
