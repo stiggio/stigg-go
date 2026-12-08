@@ -13,7 +13,9 @@ import (
 // automatically. You should not instantiate this service directly, and instead use
 // the [NewV1Service] method instead.
 type V1Service struct {
-	Options       []option.RequestOption
+	Options []option.RequestOption
+	// Operations related to plans
+	Plans         V1PlanService
 	Customers     V1CustomerService
 	Subscriptions V1SubscriptionService
 	// Operations related to coupons
@@ -25,8 +27,6 @@ type V1Service struct {
 	Features V1FeatureService
 	// Operations related to addons
 	Addons V1AddonService
-	// Operations related to plans
-	Plans V1PlanService
 	// Operations related to usage & metering
 	Usage V1UsageService
 	// Operations related to products
@@ -41,6 +41,7 @@ type V1Service struct {
 func NewV1Service(opts ...option.RequestOption) (r V1Service) {
 	r = V1Service{}
 	r.Options = opts
+	r.Plans = NewV1PlanService(opts...)
 	r.Customers = NewV1CustomerService(opts...)
 	r.Subscriptions = NewV1SubscriptionService(opts...)
 	r.Coupons = NewV1CouponService(opts...)
@@ -48,7 +49,6 @@ func NewV1Service(opts ...option.RequestOption) (r V1Service) {
 	r.Credits = NewV1CreditService(opts...)
 	r.Features = NewV1FeatureService(opts...)
 	r.Addons = NewV1AddonService(opts...)
-	r.Plans = NewV1PlanService(opts...)
 	r.Usage = NewV1UsageService(opts...)
 	r.Products = NewV1ProductService(opts...)
 	r.Contracts = NewV1ContractService(opts...)

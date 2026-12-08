@@ -38,9 +38,6 @@ func NewV1CreditConsumptionService(opts ...option.RequestOption) (r V1CreditCons
 // Consumes a specified amount of credits directly from a customer wallet, with no
 // feature mapping. Returns the optimistic balance.
 func (r *V1CreditConsumptionService) Consume(ctx context.Context, params V1CreditConsumptionConsumeParams, opts ...option.RequestOption) (res *V1CreditConsumptionConsumeResponse, err error) {
-	if !param.IsOmitted(params.HeaderIdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.HeaderIdempotencyKey.Value)))
-	}
 	if !param.IsOmitted(params.XAccountID) {
 		opts = append(opts, option.WithHeader("X-ACCOUNT-ID", fmt.Sprintf("%v", params.XAccountID.Value)))
 	}
@@ -241,12 +238,11 @@ type V1CreditConsumptionConsumeParams struct {
 	CreatedAt param.Opt[time.Time] `json:"createdAt,omitzero" format:"date-time"`
 	// Deprecated: send the Idempotency-Key header instead. A unique key used to
 	// deduplicate the consumption. A request must send this key or the header.
-	BodyIdempotencyKey param.Opt[string] `json:"idempotencyKey,omitzero"`
+	IdempotencyKey param.Opt[string] `json:"idempotencyKey,omitzero"`
 	// Optional resource the consumption is attributed to
-	ResourceID           param.Opt[string] `json:"resourceId,omitzero"`
-	HeaderIdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
-	XAccountID           param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
-	XEnvironmentID       param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
+	ResourceID     param.Opt[string] `json:"resourceId,omitzero"`
+	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
+	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	// Optional dimensions describing the consumption
 	Dimensions map[string]V1CreditConsumptionConsumeParamsDimensionUnion `json:"dimensions,omitzero"`
 	paramObj

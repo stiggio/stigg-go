@@ -37,11 +37,10 @@ func TestV1CreditConsumptionConsumeWithOptionalParams(t *testing.T) {
 				OfString: stigg.String("string"),
 			},
 		},
-		BodyIdempotencyKey:   stigg.String("x"),
-		ResourceID:           stigg.String("resourceId"),
-		HeaderIdempotencyKey: stigg.String("Idempotency-Key"),
-		XAccountID:           stigg.String("X-ACCOUNT-ID"),
-		XEnvironmentID:       stigg.String("X-ENVIRONMENT-ID"),
+		IdempotencyKey: stigg.String("x"),
+		ResourceID:     stigg.String("resourceId"),
+		XAccountID:     stigg.String("X-ACCOUNT-ID"),
+		XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
 	})
 	if err != nil {
 		var apierr *stigg.Error

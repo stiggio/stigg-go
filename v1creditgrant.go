@@ -44,9 +44,6 @@ func NewV1CreditGrantService(opts ...option.RequestOption) (r V1CreditGrantServi
 // Creates a new credit grant for a customer with specified amount, type, and
 // optional billing configuration.
 func (r *V1CreditGrantService) New(ctx context.Context, params V1CreditGrantNewParams, opts ...option.RequestOption) (res *CreditGrantResponse, err error) {
-	if !param.IsOmitted(params.IdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", params.IdempotencyKey.Value)))
-	}
 	if !param.IsOmitted(params.XAccountID) {
 		opts = append(opts, option.WithHeader("X-ACCOUNT-ID", fmt.Sprintf("%v", params.XAccountID.Value)))
 	}
@@ -91,9 +88,6 @@ func (r *V1CreditGrantService) ListAutoPaging(ctx context.Context, params V1Cred
 // Voids an existing credit grant, preventing further consumption of the remaining
 // credits.
 func (r *V1CreditGrantService) Void(ctx context.Context, id string, body V1CreditGrantVoidParams, opts ...option.RequestOption) (res *CreditGrantResponse, err error) {
-	if !param.IsOmitted(body.IdempotencyKey) {
-		opts = append(opts, option.WithHeader("Idempotency-Key", fmt.Sprintf("%v", body.IdempotencyKey.Value)))
-	}
 	if !param.IsOmitted(body.XAccountID) {
 		opts = append(opts, option.WithHeader("X-ACCOUNT-ID", fmt.Sprintf("%v", body.XAccountID.Value)))
 	}
@@ -633,7 +627,6 @@ type V1CreditGrantNewParams struct {
 	Priority param.Opt[int64] `json:"priority,omitzero"`
 	// The resource ID to scope the grant to
 	ResourceID     param.Opt[string] `json:"resourceId,omitzero"`
-	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	// Billing information for the credit grant, used when the grant has a payment
@@ -819,7 +812,6 @@ func (r V1CreditGrantListParamsCreatedAt) URLQuery() (v url.Values, err error) {
 }
 
 type V1CreditGrantVoidParams struct {
-	IdempotencyKey param.Opt[string] `header:"Idempotency-Key,omitzero" json:"-"`
 	XAccountID     param.Opt[string] `header:"X-ACCOUNT-ID,omitzero" json:"-"`
 	XEnvironmentID param.Opt[string] `header:"X-ENVIRONMENT-ID,omitzero" json:"-"`
 	paramObj

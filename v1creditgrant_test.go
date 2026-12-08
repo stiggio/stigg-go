@@ -59,7 +59,6 @@ func TestV1CreditGrantNewWithOptionalParams(t *testing.T) {
 		PaymentCollectionMethod: stigg.V1CreditGrantNewParamsPaymentCollectionMethodCharge,
 		Priority:                stigg.Int(0),
 		ResourceID:              stigg.String("resourceId"),
-		IdempotencyKey:          stigg.String("Idempotency-Key"),
 		XAccountID:              stigg.String("X-ACCOUNT-ID"),
 		XEnvironmentID:          stigg.String("X-ENVIRONMENT-ID"),
 	})
@@ -127,7 +126,6 @@ func TestV1CreditGrantVoidWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"x",
 		stigg.V1CreditGrantVoidParams{
-			IdempotencyKey: stigg.String("Idempotency-Key"),
 			XAccountID:     stigg.String("X-ACCOUNT-ID"),
 			XEnvironmentID: stigg.String("X-ENVIRONMENT-ID"),
 		},
